@@ -1,5 +1,4 @@
-<img width="1267" height="746" alt="Ekran görüntüsü 2026-12-07 213925" src="https://github.com/user-attachments/assets/455bcc6f-193a-4eb9-8cf1-f296c606d199" />
-width="1160" height="1007" alt="Ekran görüntüsü 2026-12-07 214321" src="https://github.com/user-attachments/assets/e3a268f9-0fd0-48b8-ab1c-b7fe80ac2881" /><img width="1212" height="1028" alt="Ekran görüntüsü 2026-12-07 214309" src="https://github.com/user-attachments/assets/c1625006-b92e-46eb-998f-509c833f347c" /><img # Bütçe Takip Uygulaması
+# Bütçe Takip Uygulaması
 
 Kullanıcıların gelir ve giderlerini kategorize ederek kaydedebileceği, aylık harcama limitlerini takip edebileceği ve tekrarlayan işlemlerini otomatikleştirebileceği, tarayıcı tabanlı kişisel finans yönetim uygulaması.
 
@@ -24,6 +23,6 @@ Kullanıcıların gelir ve giderlerini kategorize ederek kaydedebileceği, aylı
 └── README.md    # Proje dokümantasyonu
 
 
-<img width="1212" height="1028" alt="Ekran görüntüsü 2026-12-07 214309" src="https://github.com/user-attachments/assets/a0aae840-8d4f-437f-86e0-f3ec6b8fe7fe" />
-<img width="1160" height="1007" alt="Ekran görüntüsü 2026-12-07 214321" src="https://github.com/user-attachments/assets/dd6a09f8-3c78-48ff-a230-df1c618aaed5" />
-<img width="1267" height="746" alt="Ekran görüntüsü 2026-12-07 213925" src="https://github.com/user-attachments/assets/4d5fc11f-e4f6-48c0-8744-5feba7a9d26c" />
+<img width="1267" height="746" alt="Ekran görüntüsü 2026-12-07 213925" src="https://github.com/user-attachments/assets/95f983a9-9a98-4ca0-a0ca-637dccec2007" />
+<img width="1212" height="1028" alt="Ekran görüntüsü 2026-12-07 214309" src="https://github.com/user-attachments/assets/f8f1523b-3c07-4974-b7b0-83d57e04b478" />
+<img width="1160" height="1007" alt="Ekran görüntüsü 2026-12-07 214321" src="https://github.com/user-attachments/assets/11508c82-de77-4e78-99eb-8aec19304241" />
