@@ -13,6 +13,22 @@ Kullanıcıların gelir ve giderlerini kategorize ederek kaydedebileceği, aylı
 * **Kalıcı Veri Depolama:** Tüm işlemlerin, bütçe limitinin ve tekrarlayan şablonların `localStorage` üzerinde saklanması.
 * **Duyarlı (Responsive) Tasarım:** Masaüstü ve mobil cihazlarla uyumlu modern arayüz.
 
+## Ekran Görüntüleri
+
+### Toplam Bakiye ve Aylık Bütçe Limiti
+![Toplam Bakiye ve Aylık Bütçe Limiti](1.png)
+
+### Yeni Kayıt Ekleme ve Tekrarlayan İşlemler
+![Yeni Kayıt Ekleme ve Tekrarlayan İşlemler](2.png)
+
+### Kategori Bazlı Gider Dağılımı ve İşlem Geçmişi
+![Kategori Bazlı Gider Dağılımı ve İşlem Geçmişi](3.png)
+
+## Kullanılan Teknolojiler
+
+* **HTML5:** Semantik sayfa yapısı ve Canvas tabanlı veri görselleştirme.
+* **CSS3:** CSS Grid, Flexbox, geçiş animasyonları ve mobil uyumlu medya sorguları.
+* **Vanilla JavaScript (ES6+):** DOM manipülasyonu, `Intl.NumberFormat` para birimi biçimlendirme, Canvas 2D çizim motoru ve `localStorage` veri yönetimi.
 
 ## Dosya Yapısı
 
@@ -20,9 +36,7 @@ Kullanıcıların gelir ve giderlerini kategorize ederek kaydedebileceği, aylı
 ├── index.html   # Uygulama iskeleti ve form/tablo bileşenleri
 ├── style.css    # Arayüz stilleri, ilerleme çubuğu durum renkleri ve responsive kurallar
 ├── app.js       # İş mantığı, grafik çizimi, filtreleme ve localStorage işlemleri
+├── 1.png        # Bakiye ve bütçe limiti ekran görüntüsü
+├── 2.png        # Kayıt ekleme ve tekrarlayan işlemler ekran görüntüsü
+├── 3.png        # Gider grafiği ve işlem geçmişi ekran görüntüsü
 └── README.md    # Proje dokümantasyonu
-
-
-<img width="1267" height="746" alt="Ekran görüntüsü 2026-12-07 213925" src="https://github.com/user-attachments/assets/95f983a9-9a98-4ca0-a0ca-637dccec2007" />
-<img width="1212" height="1028" alt="Ekran görüntüsü 2026-12-07 214309" src="https://github.com/user-attachments/assets/f8f1523b-3c07-4974-b7b0-83d57e04b478" />
-<img width="1160" height="1007" alt="Ekran görüntüsü 2026-12-07 214321" src="https://github.com/user-attachments/assets/11508c82-de77-4e78-99eb-8aec19304241" />
