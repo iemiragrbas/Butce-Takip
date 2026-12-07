@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bütçe Takip</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Bütçe Takip</h1>
+            <div class="balance-card">
+                <div class="balance-label">Toplam Bakiye</div>
+                <div class="balance-amount" id="balance">₺0.00</div>
+                <div class="balance-details">
+                    <div class="income">
+                        <span>Gelir</span>
+                        <span id="total-income">₺0.00</span>
+                    </div>
+                    <div class="expense">
+                        <span>Gider</span>
+                        <span id="total-expense">₺0.00</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="budget-section">
+            <h2>Aylık Bütçe Limiti</h2>
+            <div class="budget-controls">
+                <div class="form-group">
+                    <label for="limit-input">Bu ay için harcama limiti (₺)</label>
+                    <input type="number" id="limit-input" step="0.01" min="1" placeholder="Örn: 10000">
+                </div>
+                <button type="button" id="save-limit" class="btn-add">Kaydet</button>
+            </div>
+            <div class="budget-progress">
+                <div class="budget-progress-header">
+                    <span>Bu ay harcanan: <strong id="budget-spent">₺0.00</strong></span>
+                    <span id="budget-percent">%0</span>
+                </div>
+                <div class="progress-track" id="budget-progressbar" role="progressbar"
+                    aria-label="Aylık bütçe kullanımı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-fill" id="budget-progress-fill"></div>
+                </div>
+                <div class="budget-status" id="budget-status">Henüz limit belirlenmedi.</div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2 id="form-title">Yeni Kayıt Ekle</h2>
+            <form id="transaction-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="type">Tür</label>
+                        <select id="type" required>
+                            <option value="income">Gelir</option>
+                            <option value="expense">Gider</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Kategori</label>
+                        <select id="category" required>
+                            <option value="Gıda">Gıda</option>
+                            <option value="Fatura">Fatura</option>
+                            <option value="Ulaşım">Ulaşım</option>
+                            <option value="Eğlence">Eğlence</option>
+                            <option value="Maaş">Maaş</option>
+                            <option value="Diğer">Diğer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Tutar (₺)</label>
+                        <input type="number" id="amount" step="0.01" min="0.01" placeholder="0.00" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="description">Açıklama</label>
+                    <input type="text" id="description" placeholder="Örn: Maaş, Market alışverişi" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-add" id="submit-btn">Ekle</button>
+                    <button type="button" class="btn-cancel" id="cancel-edit" hidden>Vazgeç</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="recurring-section">
+            <h2>Tekrarlayan İşlemler</h2>
+            <form id="recurring-form" class="recurring-form">
+                <div class="form-row form-row-4">
+                    <div class="form-group">
+                        <label for="recurring-type">Tür</label>
+                        <select id="recurring-type" required>
+                            <option value="expense">Gider</option>
+                            <option value="income">Gelir</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="recurring-category">Kategori</label>
+                        <select id="recurring-category" required>
+                            <option value="Gıda">Gıda</option>
+                            <option value="Fatura">Fatura</option>
+                            <option value="Ulaşım">Ulaşım</option>
+                            <option value="Eğlence">Eğlence</option>
+                            <option value="Maaş">Maaş</option>
+                            <option value="Diğer">Diğer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="recurring-amount">Tutar (₺)</label>
+                        <input type="number" id="recurring-amount" step="0.01" min="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="recurring-day">Her ayın günü</label>
+                        <input type="number" id="recurring-day" min="1" max="31" value="1" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="recurring-description">Açıklama</label>
+                    <input type="text" id="recurring-description" placeholder="Örn: Kira, Netflix, Maaş" required>
+                </div>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="recurring-auto">
+                    Her ay otomatik olarak ekle
+                </label>
+                <button type="submit" class="btn-add">Şablon Ekle</button>
+            </form>
+            <div id="recurring-list" class="recurring-list"></div>
+        </section>
+
+        <section class="chart-section">
+            <h2>Gider Dağılımı (Kategori)</h2>
+            <div class="chart-wrap">
+                <canvas id="budget-chart" width="220" height="220" role="img"
+                    aria-label="Giderlerin kategorilere göre dağılım grafiği"></canvas>
+                <div class="chart-legend" id="chart-legend"></div>
+            </div>
+        </section>
+
+        <section class="list-section">
+            <h2>İşlem Geçmişi</h2>
+            <div class="filters">
+                <input type="search" id="filter-search" placeholder="Açıklamada ara...">
+                <select id="filter-type" aria-label="İşlem türüne göre filtrele">
+                    <option value="all">Tüm işlemler</option>
+                    <option value="income">Sadece gelirler</option>
+                    <option value="expense">Sadece giderler</option>
+                </select>
+                <select id="filter-period" aria-label="Tarihe göre filtrele">
+                    <option value="all">Tüm zamanlar</option>
+                    <option value="this-month">Bu ay</option>
+                    <option value="last-month">Geçen ay</option>
+                </select>
+                <button type="button" id="clear-filters" class="btn-clear">Temizle</button>
+            </div>
+            <div id="result-count" class="result-count"></div>
+            <div class="table-container">
+                <table id="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>Açıklama</th>
+                            <th>Kategori</th>
+                            <th>Tür</th>
+                            <th>Tutar</th>
+                            <th>Tarih</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transaction-list">
+                    </tbody>
+                </table>
+                <div id="empty-state" class="empty-state">
+                    Henüz kayıt bulunmuyor. Yukarıdaki formdan ekleme yapabilirsiniz.
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
